@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>해피하우스 | 신혼집 인테리어 용품</title>
+  <meta name="description" content="둘이 처음 꾸미는 집을 위한 패브릭, 조명, 주방, 수납 용품을 파는 해피하우스입니다.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <!-- ===== 머리글 ===== -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#/">
+        <img src="img/favicon.svg" alt="" width="34" height="34">
+        <span>해피하우스</span>
+      </a>
+
+      <nav class="category-nav" id="categoryNav" aria-label="상품 분류"></nav>
+
+      <form class="search-form" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">상품 검색</label>
+        <input id="searchInput" type="search" placeholder="상품 검색" autocomplete="off" maxlength="40">
+        <button type="submit">검색</button>
+      </form>
+
+      <nav class="user-nav" aria-label="내 메뉴">
+        <span id="userLinks"></span>
+        <a href="#/cart">장바구니 <b class="cart-count" id="cartCount">0</b></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 본문: 주소(#/...)에 맞는 section 하나만 보입니다 ===== -->
+  <main id="main" tabindex="-1">
+    <noscript><p class="wrap notice">이 쇼핑몰은 자바스크립트를 켜야 이용할 수 있습니다.</p></noscript>
+
+    <!-- 첫 화면 -->
+    <section class="page" id="page-home" hidden>
+      <h1 class="sr-only">해피하우스, 신혼집 인테리어 용품</h1>
+
+      <div class="hero" id="hero" role="group" aria-roledescription="슬라이드" aria-label="신혼집의 하루">
+        <div class="hero-images">
+          <img class="is-active" src="img/slide-1.svg" alt="아침 햇살이 드는 신혼집 침실" width="1200" height="900">
+          <img src="img/slide-2.svg" alt="벽선반과 바구니로 정리한 오후의 거실" width="1200" height="900">
+          <img src="img/slide-3.svg" alt="두 사람을 위해 차린 저녁 식탁" width="1200" height="900">
+          <img src="img/slide-4.svg" alt="단스탠드 하나만 켜 둔 밤의 거실" width="1200" height="900">
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-texts">
+            <div class="hero-text is-active">
+              <h2>둘이 맞는<br>첫 아침</h2>
+              <p>퀸 침대를 넉넉히 덮는 이불과 햇살을 부드럽게 거르는 리넨 커튼.</p>
+              <a class="btn btn-yellow" href="#/products?cat=패브릭">패브릭 보기</a>
+            </div>
+            <div class="hero-text">
+              <h2>합친 짐이<br>자리 잡는 오후</h2>
+              <p>두 사람의 책과 담요가 들어갈 벽선반과 라탄 바구니.</p>
+              <a class="btn btn-yellow" href="#/products?cat=수납">수납 보기</a>
+            </div>
+            <div class="hero-text">
+              <h2>마주 앉아 먹는<br>평일 저녁</h2>
+              <p>매일 꺼내 쓰는 2인 식기 세트와 색이 다른 머그 두 개.</p>
+              <a class="btn btn-yellow" href="#/products?cat=주방">주방 보기</a>
+            </div>
+            <div class="hero-text">
+              <h2>불 하나만<br>켜 두는 밤</h2>
+              <p>천장등을 끄고 켜기 좋은 단스탠드와 종이 갓 조명.</p>
+              <a class="btn btn-yellow" href="#/products?cat=조명">조명 보기</a>
+            </div>
+          </div>
+
+          <div class="hero-controls">
+            <div class="hero-tabs">
+              <button type="button" class="is-active" aria-current="true">오전 7시</button>
+              <button type="button">오후 2시</button>
+              <button type="button">저녁 7시</button>
+              <button type="button">밤 10시</button>
+            </div>
+            <button type="button" class="hero-pause" id="heroPause">멈춤</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap block">
+        <div class="block-head">
+          <h2>신혼집에 먼저 들이는 것</h2>
+          <a href="#/products">전체 상품 보기</a>
+        </div>
+        <div class="product-grid" id="homeProducts"></div>
+      </div>
+
+      <div class="grade-band">
+        <div class="wrap block">
+          <div class="block-head">
+            <h2>쓸수록 집에 불이 켜져요</h2>
+          </div>
+          <p class="lead" id="gradeLead"></p>
+          <ol class="grade-list" id="gradeList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 상품 목록 · 검색 · 분류 필터 -->
+    <section class="page wrap block" id="page-products" hidden>
+      <h1 id="productsTitle">전체 상품</h1>
+      <div class="filter-row">
+        <div class="filters" id="filters" role="group" aria-label="분류 필터"></div>
+        <p id="productsCount" aria-live="polite"></p>
+      </div>
+      <div class="product-grid" id="productList"></div>
+    </section>
+
+    <!-- 상품 상세 -->
+    <section class="page wrap block" id="page-product" hidden>
+      <div id="productDetail"></div>
+    </section>
+
+    <!-- 장바구니 -->
+    <section class="page wrap block" id="page-cart" hidden>
+      <h1>장바구니</h1>
+      <div id="cartView"></div>
+    </section>
+
+    <!-- 체험 결제 -->
+    <section class="page wrap block" id="page-checkout" hidden>
+      <h1>체험 결제</h1>
+      <p class="notice">실제로 돈이 나가지 않습니다. 결제 버튼을 누르면 주문 내역만 남습니다.</p>
+      <form class="two-col" id="checkoutForm" novalidate>
+        <div>
+          <h2>받는 분</h2>
+          <div class="field">
+            <label for="receiverName">이름</label>
+            <input id="receiverName" autocomplete="name" maxlength="30">
+          </div>
+          <div class="field">
+            <label for="receiverPhone">연락처</label>
+            <input id="receiverPhone" type="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="receiverAddress">주소</label>
+            <input id="receiverAddress" autocomplete="street-address" maxlength="100">
+          </div>
+          <h2>포인트 사용</h2>
+          <div class="field">
+            <label for="usePoint">사용할 포인트 <span id="pointBalance"></span></label>
+            <div class="inline-field">
+              <input id="usePoint" type="number" inputmode="numeric" min="0" step="1" value="0">
+              <button type="button" class="btn btn-line" id="useAllPoint">모두 사용</button>
+            </div>
+          </div>
+        </div>
+        <aside class="summary">
+          <h2>주문 상품</h2>
+          <div id="checkoutSummary"></div>
+          <p class="form-error" id="checkoutError" role="alert"></p>
+          <button type="submit" class="btn btn-yellow btn-wide">체험 결제하기</button>
+        </aside>
+      </form>
+    </section>
+
+    <!-- 주문 완료 -->
+    <section class="page wrap block" id="page-order" hidden>
+      <div id="orderView"></div>
+    </section>
+
+    <!-- 로그인 -->
+    <section class="page wrap block narrow" id="page-login" hidden>
+      <h1>로그인</h1>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">이메일</label>
+          <input id="loginEmail" type="email" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="loginPassword">비밀번호</label>
+          <input id="loginPassword" type="password" autocomplete="current-password">
+        </div>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button type="submit" class="btn btn-dark btn-wide">로그인</button>
+      </form>
+      <p class="form-foot">처음이신가요? <a href="#/signup">회원가입</a></p>
+    </section>
+
+    <!-- 회원가입 -->
+    <section class="page wrap block narrow" id="page-signup" hidden>
+      <h1>회원가입</h1>
+      <p class="lead" id="signupLead"></p>
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="signupName">이름</label>
+          <input id="signupName" autocomplete="name" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="signupEmail">이메일</label>
+          <input id="signupEmail" type="email" autocomplete="username" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="signupPassword">비밀번호 (8자 이상)</label>
+          <input id="signupPassword" type="password" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="signupPassword2">비밀번호 다시 입력</label>
+          <input id="signupPassword2" type="password" autocomplete="new-password">
+        </div>
+        <p class="notice">체험용 쇼핑몰이라 가입 정보는 지금 쓰는 브라우저에만 저장됩니다. 다른 곳에서 쓰는 비밀번호는 넣지 마세요.</p>
+        <p class="form-error" id="signupError" role="alert"></p>
+        <button type="submit" class="btn btn-dark btn-wide">회원가입</button>
+      </form>
+      <p class="form-foot">이미 회원이신가요? <a href="#/login">로그인</a></p>
+    </section>
+
+    <!-- 마이페이지 -->
+    <section class="page wrap block" id="page-mypage" hidden>
+      <div id="mypageView"></div>
+    </section>
+
+    <!-- 없는 주소 -->
+    <section class="page wrap block" id="page-notfound" hidden>
+      <h1>찾는 화면이 없습니다</h1>
+      <p class="lead">주소가 바뀌었거나 없는 상품입니다.</p>
+      <a class="btn btn-dark" href="#/products">전체 상품 보기</a>
+    </section>
+  </main>
+
+  <!-- ===== 바닥글 ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">해피하우스</p>
+      <p>둘이 처음 꾸미는 집을 위한 인테리어 용품</p>
+      <p>체험용 쇼핑몰입니다. 실제 결제와 배송은 이루어지지 않습니다.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
